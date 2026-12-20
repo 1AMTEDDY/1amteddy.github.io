@@ -1,4 +1,10 @@
 @font-face {
+  font-family: "Source Serif 4";
+  src: url(assets/fonts/source-serif.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
   font-family: "Barlow Condensed";
   src: url(assets/fonts/barlow-condensed.woff2) format("woff2");
   font-weight: 700;
@@ -13,21 +19,21 @@
 
 :root {
   color-scheme: dark;
-  --bg: #111724;
-  --surface: #1c2637;
-  --ink: #f8f7ed;
-  --muted: #bac2d0;
-  --line: #344258;
-  --lead: #dce1ea;
-  --edge: #526077;
-  --link: #c9f066;
-  --action: #c9f066;
-  --hover: #d9fa95;
-  --accent: #2448dc;
-  --highlight: #c9f066;
+  --bg: #101b17;
+  --surface: #192923;
+  --ink: #f8f4e9;
+  --muted: #bac8be;
+  --line: #344b40;
+  --lead: #dce6db;
+  --edge: #50675b;
+  --link: #f5c575;
+  --action: #f5c575;
+  --hover: #ffda9a;
+  --accent: #205344;
+  --highlight: #f5c575;
   --paper: #fff;
-  --chalk: #e6eaf3;
-  --night: #111724;
+  --chalk: #e5eee5;
+  --night: #101b17;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --sans: "DM Sans", system-ui, sans-serif;
   --section: clamp(48px, 6vw, 80px);
@@ -38,16 +44,16 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f6ed;
+  --bg: #f8f4e9;
   --surface: var(--paper);
-  --ink: #111724;
-  --muted: #46546a;
-  --line: #cdd2d8;
-  --lead: #303c50;
-  --edge: #8490a2;
-  --link: #1736af;
+  --ink: #101b17;
+  --muted: #455e52;
+  --line: #d6ddd2;
+  --lead: #2d453a;
+  --edge: #768a7d;
+  --link: #225243;
   --action: var(--accent);
-  --hover: #1736af;
+  --hover: #225243;
 }
 *,
 *::before,
@@ -961,10 +967,11 @@ dialog output {
     145deg,
     rgb(255 255 255 / 0.11),
     rgb(255 255 255 / 0.025) 65%,
-    rgb(141 170 255 / 0.09)
+    rgb(156 196 174 / 0.09)
   );
   --rim:
-    inset 0 1px 1px var(--glint), inset 0 -1px 1px rgb(141 170 255 / 0.16), 0 10px 28px rgb(12 6 32 / 0.14);
+    inset 0 1px 1px var(--glint), inset 0 -1px 1px rgb(156 196 174 / 0.16),
+    0 10px 28px rgb(12 6 32 / 0.14);
   --spring: cubic-bezier(0.24, 1.32, 0.46, 1);
 }
 :root[data-theme="light"] {
@@ -973,7 +980,7 @@ dialog output {
     135deg,
     rgb(255 255 255 / 0.89),
     rgb(255 255 255 / 0.42) 68%,
-    rgb(141 170 255 / 0.18)
+    rgb(156 196 174 / 0.18)
   );
 }
 .top {
@@ -986,13 +993,25 @@ dialog output {
 .hero,
 .tp {
   background:
-    radial-gradient(ellipse 42% 74% at 79% 46%, rgb(36 72 220 / 0.26), transparent),
-    radial-gradient(ellipse 35% 75% at 100% 85%, rgb(45 110 240 / 0.16), transparent);
+    radial-gradient(
+      ellipse 42% 74% at 79% 46%,
+      rgb(32 83 68 / 0.26),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 35% 75% at 100% 85%,
+      rgb(189 126 48 / 0.16),
+      transparent
+    );
 }
 #speaking,
 #community,
 .contact {
-  background: radial-gradient(ellipse at 72% 45%, rgb(36 72 220 / 0.14), transparent 64%);
+  background: radial-gradient(
+    ellipse at 72% 45%,
+    rgb(32 83 68 / 0.14),
+    transparent 64%
+  );
 }
 .touch,
 .btn:not(.solid),
@@ -1040,7 +1059,7 @@ dialog output {
     145deg,
     var(--glint),
     transparent 40%,
-    rgb(141 170 255 / 0.19) 65%,
+    rgb(156 196 174 / 0.19) 65%,
     var(--glint)
   );
 }
@@ -1069,7 +1088,11 @@ dialog output {
 }
 
 #work {
-  background: radial-gradient(ellipse 50% 32% at 30% 40%, rgb(36 72 220 / 0.18), transparent);
+  background: radial-gradient(
+    ellipse 50% 32% at 30% 40%,
+    rgb(32 83 68 / 0.18),
+    transparent
+  );
 }
 .spotlight::before {
   content: "";
@@ -1077,7 +1100,11 @@ dialog output {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(320px circle at var(--px) var(--py), rgb(183 156 255 / 0.2), transparent);
+  background: radial-gradient(
+    320px circle at var(--px) var(--py),
+    rgb(183 156 255 / 0.2),
+    transparent
+  );
   opacity: 0;
 }
 @media (min-width: 961px) {
@@ -1110,7 +1137,11 @@ dialog output {
 }
 @media (max-width: 740px) {
   .hero {
-    background: radial-gradient(ellipse 72% 40% at 50% 24%, rgb(36 72 220 / 0.3), transparent);
+    background: radial-gradient(
+      ellipse 72% 40% at 50% 24%,
+      rgb(32 83 68 / 0.3),
+      transparent
+    );
   }
   .portrait::before {
     inset: -9px;
@@ -1226,7 +1257,7 @@ dialog output {
   stroke: none;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 5px 5px #0a1b384d);
+  filter: drop-shadow(0 5px 5px #081d144d);
 }
 .toyline {
   display: flex;
@@ -1394,11 +1425,11 @@ dialog output {
   letter-spacing: 0.04em;
 }
 .atlas .brand svg,
-.atlas nav a:last-of-type {
+.atlas .top nav a:last-of-type {
   color: var(--link);
 }
 @media (min-width: 961px) {
-  .atlas nav {
+  .atlas .top nav {
     margin: 0;
     gap: clamp(10px, 1.5vw, 24px);
   }
@@ -1407,113 +1438,193 @@ dialog output {
   }
 }
 .hero {
-  background: var(--bg);
+  --hero-ink: #fff7e8;
+  --hero-muted: #d8e3d9;
+  --hero-accent: #f5c575;
+  background:
+    radial-gradient(ellipse at 78% 46%, #426154 0%, transparent 62%),
+    radial-gradient(ellipse at 98% 10%, #5a5338 0%, transparent 44%), #14231e;
+  color: var(--hero-ink);
   border-bottom: 1px solid var(--line);
 }
 .hero canvas {
-  width: 44%;
-  opacity: 0.45;
-  mask-image: linear-gradient(90deg, transparent, #000);
+  width: 100%;
+  opacity: 0.32;
+  mask-image: linear-gradient(175deg, transparent 50%, #000);
 }
 .hero-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 38%);
-  grid-template-rows: repeat(5, auto);
-  column-gap: clamp(32px, 6vw, 96px);
-  align-content: center;
-  align-items: start;
-  padding-block: clamp(45px, 6vw, 86px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px 0;
+  align-items: center;
+  padding-block: clamp(38px, 6vw, 92px) 30px;
   text-align: left;
 }
-.hero h1 {
-  font-size: clamp(5.5rem, 10.5vw, 10rem);
-  font-weight: 700;
-  line-height: 0.79;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  margin: 0 0 24px;
+.hero-copy {
+  z-index: 1;
 }
-.hero h1 span {
+.hero h1 {
+  color: var(--hero-ink);
+  font:
+    520 clamp(4rem, 7.4vw, 7rem)/0.89 "Source Serif 4",
+    Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+  margin: 0 0 20px;
+}
+.hero h1 em {
   display: block;
-  color: var(--link);
+  font-weight: 470;
+  color: var(--hero-accent);
 }
 .hero .role {
-  margin: 0 0 10px;
-  font-size: clamp(1.1rem, 2vw, 1.55rem);
-  font-weight: 700;
-  color: var(--ink);
+  color: var(--hero-ink);
+  margin: 0 0 12px;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-weight: 720;
 }
 .hero .lead {
-  margin: 0 0 24px;
-  font-size: clamp(1rem, 1.3vw, 1.17rem);
-  text-wrap: pretty;
+  color: var(--hero-muted);
+  margin: 0 0 25px;
+  font-size: clamp(1rem, 1.35vw, 1.17rem);
+  max-width: 45ch;
+}
+.hero .social {
+  color: var(--hero-muted);
+  min-height: 48px;
+}
+.hero .social a,
+.hero #clock {
+  color: var(--hero-accent);
+}
+.hero .btn:not(.solid) {
+  color: var(--hero-ink);
+  background: rgb(255 255 255 / 0.09);
+  border-color: #a8b8ab;
+}
+.hero .btn.solid {
+  background-color: var(--hero-accent);
+  color: #13221b;
+}
+.hero .btn.solid:hover {
+  background-color: #ffda9a;
+}
+.hero :focus-visible {
+  outline-color: var(--hero-accent);
 }
 .hero .portrait {
-  align-self: center;
-  width: 100%;
-  padding: clamp(12px, 2.7vw, 38px);
-  isolation: isolate;
-  background: var(--accent);
-  border-radius: 4px;
-  box-shadow: 10px 10px 0 var(--highlight);
-  margin: 0;
+  float: left;
+  position: relative;
+  width: 42px;
+  margin: 12px 14px 14px 0;
 }
 .hero .portrait::before {
-  inset: 0;
-  border-radius: inherit;
-  background: repeating-linear-gradient(
-    to right, transparent 0 23px, rgb(255 255 255 / 0.2) 23px 24px
-  );
-  z-index: -1;
-  box-shadow: none;
+  inset: -2px;
+  border-radius: 50%;
   backdrop-filter: none;
 }
 .hero .photo {
-  border-radius: 2px;
-  background: #c8d3fc;
-  outline: 0;
+  border-radius: 50%;
+  outline: none;
 }
 .hero .photo img {
   display: block;
   width: 100%;
   height: auto;
-  filter: grayscale(1) contrast(1.1);
-  mix-blend-mode: multiply;
+  filter: none;
+  mix-blend-mode: normal;
 }
 .hero #compass {
-  right: 8px;
-  bottom: 8px;
+  right: 13%;
+  bottom: 7%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #f5c575;
+  background: #192923;
 }
-:root:not([data-theme="light"]) .btn.solid,
-:root:not([data-theme="light"]) #compass:hover {
+.hero #compass svg {
+  width: 18px;
+  height: 18px;
+}
+.hero-illustration {
+  position: relative;
+  margin-inline: -10% -9%;
+}
+.hero-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse 68% 67%, #000 48%, transparent 80%);
+}
+.hero-illustration span {
+  position: absolute;
+  bottom: 9%;
+  left: 14%;
+  color: var(--hero-muted);
+  font-size: 0.8rem;
+}
+.hero-paths {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+.hero-paths a {
+  display: grid;
+  padding: 14px 16px;
+  min-height: 66px;
+  gap: 0;
+  background: linear-gradient(
+    150deg,
+    rgb(255 255 255 / 0.13),
+    rgb(255 255 255 / 0.035)
+  );
+  color: var(--hero-ink);
+  border: 1px solid rgb(229 246 231 / 0.25);
+  border-radius: 10px;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(12px);
+}
+.hero-paths a:hover {
+  color: var(--hero-accent);
+  border-color: var(--hero-accent);
+  text-decoration: none;
+}
+.hero-paths span {
+  color: var(--hero-muted);
+  font-size: 0.88rem;
+}
+:root:not([data-theme="light"]) .btn.solid {
   color: var(--night);
 }
 @media (max-width: 740px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(85px, 28%);
-    gap: 0 12px;
-    padding-block: 35px 34px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
   }
   .hero h1 {
-    align-self: center;
-    font-size: clamp(2.95rem, 13vw, 5.8rem);
-    margin-bottom: 14px;
+    font-size: clamp(3.5rem, 12.5vw, 6rem);
   }
-  .hero .portrait {
-    position: relative;
-    grid-area: 1/2;
-    margin-bottom: 14px;
-    padding: 7px;
-    box-shadow: 5px 5px 0 var(--highlight);
+  .hero-illustration {
+    margin-inline: -4%;
   }
-  .hero #compass {
-    right: -6px;
-    bottom: -9px;
+  .hero-illustration span {
+    bottom: 4%;
+    left: 7%;
   }
-  .hero .role, .hero .lead, .hero .cta, .hero .social {
-    grid-column: 1/-1;
+  .hero-paths {
+    margin-top: 15px;
+    gap: 6px;
   }
-  .hero .role {
-    margin-top: 13px;
+  .hero-paths a {
+    padding: 8px;
+    min-height: 44px;
+    align-content: center;
+  }
+  .hero-paths span {
+    display: none;
   }
 }
 #work {
@@ -1560,7 +1671,9 @@ dialog output {
   justify-self: start;
 }
 @media (max-width: 740px) {
-  .work article { display: block; }
+  .work article {
+    display: block;
+  }
 }
 @media (max-width: 430px) {
   .atlas .brand {
@@ -1574,7 +1687,7 @@ dialog output {
     gap: 4px;
   }
 }
-.atlas nav a:last-of-type,
+.atlas .top nav a:last-of-type,
 .toyline a {
   display: inline-flex;
   align-items: center;
@@ -1606,7 +1719,7 @@ dialog output {
   flex: none;
   width: 30px;
   height: 30px;
-  background: #2448dc;
+  background: #205344;
   border-radius: 5px;
   position: relative;
 }
@@ -1615,7 +1728,16 @@ dialog output {
   position: absolute;
   inset: 6px;
   background: var(--highlight);
-  clip-path: polygon(0 66%, 33% 66%, 33% 33%, 66% 33%, 66% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 66%,
+    33% 66%,
+    33% 33%,
+    66% 33%,
+    66% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
 }
 .brand-name {
   color: var(--ink);
@@ -1624,16 +1746,35 @@ dialog output {
   text-transform: uppercase;
   letter-spacing: 0.035em;
 }
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 
-.top .brand { display: inline-flex; align-items: center; gap: 8px; }
+.top .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 @media (max-width: 410px) {
-  .top .brand-name { font-size: 0.9rem; letter-spacing: 0; }
-  .top .touch { padding-inline: 8px; font-size: 0.83rem; }
-  .top .touch svg { display: none; }
-  .top .brand-mark { width: 23px; height: 23px; }
-  .top .brand-mark::after { inset: 4px; }
+  .top .brand-name {
+    font-size: 0.9rem;
+    letter-spacing: 0;
+  }
+  .top .touch {
+    padding-inline: 8px;
+    font-size: 0.83rem;
+  }
+  .top .touch svg {
+    display: none;
+  }
+  .top .brand-mark {
+    width: 23px;
+    height: 23px;
+  }
+  .top .brand-mark::after {
+    inset: 4px;
+  }
 }
