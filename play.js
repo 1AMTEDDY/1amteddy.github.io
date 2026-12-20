@@ -17,9 +17,10 @@ function contours(canvas) {
   const ctx = canvas.getContext("2d");
   ctx.scale(ratio, ratio);
   const toy = canvas === map;
-  ctx.strokeStyle = getComputedStyle(compass).getPropertyValue("--link");
-  const x = w * (toy ? peak.x : 0.03);
-  const y = h * (toy ? peak.y : 0.69);
+  ctx.strokeStyle = toy ? getComputedStyle(compass).getPropertyValue("--link") : "#91a8ff";
+  const compact = matchMedia("(max-width: 740px)").matches;
+  const x = w * (toy ? peak.x : compact ? 0.87 : 0.76);
+  const y = h * (toy ? peak.y : compact ? 0.22 : 0.43);
   const size = Math.max(w, h);
   // Nested rings interpolate between the summit and a fixed, uneven base.
   for (let i = 1; i <= (toy ? 28 : 60); i++) {
@@ -42,14 +43,6 @@ function contours(canvas) {
     ctx.globalAlpha = i % 5 === 0 ? 0.95 : 0.55;
     ctx.lineWidth = i % 5 === 0 ? 1.3 : 0.8;
     ctx.stroke();
-  }
-  if (!toy) {
-    // Repeat the relief on the opposite margin of the sheet.
-    ctx.globalAlpha = 1;
-    ctx.clearRect(w / 2, 0, w / 2, h);
-    ctx.translate(w, h);
-    ctx.rotate(Math.PI);
-    ctx.drawImage(canvas, 0, 0, canvas.width / 2, canvas.height, 0, 0, w / 2, h);
   }
   if (toy) {
     ctx.fillStyle = ctx.strokeStyle;
