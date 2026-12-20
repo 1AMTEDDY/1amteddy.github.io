@@ -1778,3 +1778,56 @@ h3 {
     inset: 4px;
   }
 }
+
+.portfolio-footer {
+  background: color-mix(in srgb, var(--surface) 56%, var(--bg));
+  padding-block: 34px 16px;
+}
+.portfolio-footer .footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 32px;
+}
+.footer-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-identity strong {
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+.footer-identity p {
+  color: var(--muted);
+  font-size: var(--small);
+  margin: 2px 0 0;
+}
+.portfolio-footer nav {
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+}
+.footer-end {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  color: var(--muted);
+}
+.footer-end a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--small);
+}
+@media (max-width: 690px) {
+  .portfolio-footer .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
