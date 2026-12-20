@@ -53,7 +53,10 @@
           "Platform engineering",
           "Observability"
         ],
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Lagos" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Lagos"
+        },
         "address": { "@type": "PostalAddress", "addressCountry": "NG" },
         "sameAs": [
           "https://www.linkedin.com/in/peterson-n-0291521b5",
@@ -65,15 +68,25 @@
       }
     </script>
   </head>
-  <body>
+  <body class="atlas">
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
-        <a href="#top" class="brand" aria-label="PN. Peterson Nwoko home">PN<span>.</span></a>
+        <a href="#top" class="brand" aria-label="1AMTEDDY. Peterson Nwoko home"
+          ><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38">
+            <path fill="currentColor" stroke="none" d="M20 0 24 16 40 20 24 24 20 40 16 24 0 20 16 16Z" />
+            <path d="M8 8 32 32M32 8 8 32" /></svg
+          >1AMTEDDY</a
+        >
         <button id="menu" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
         <nav id="nav" aria-label="Sections">
           <a href="#work">Work</a><a href="#experience">Experience</a><a href="#speaking">Speaking</a>
           <a href="#writing">Writing</a><a href="#stack">Skills</a><a href="#about">About</a>
+          <a href="https://blogs.petersonwoko.com/"
+            >Blog
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
         </nav>
         <button id="theme" aria-label="Change theme" hidden>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
@@ -97,18 +110,27 @@
     <main id="main">
       <section class="hero" id="top">
         <div class="wrap hero-grid">
-          <h1>Peterson Nwoko<span>.</span></h1>
-          <p class="role">Senior Platform Engineer &amp; CTO</p>
-          <div class="portrait">
-            <div class="photo">
-              <img src="assets/peterson.jpg" width="400" height="400" alt="Peterson Nwoko" />
+          <div class="gridlines" aria-hidden="true"></div>
+          <div class="coordinates" aria-hidden="true"><span>6°31′ N</span><span>3°23′ E</span></div>
+          <div class="masthead">
+            <h1>Peterson <span>Nwoko</span></h1>
+            <div class="portrait">
+              <div class="photo">
+                <img src="assets/peterson.jpg" width="400" height="400" alt="Peterson Nwoko" />
+              </div>
+              <button
+                id="compass"
+                aria-label="Explore the contour map"
+                title="Explore the contour map"
+                hidden
+              >
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-2.5 5.5L8 16l2.5-5.5Z" />
+                </svg>
+              </button>
             </div>
-            <button id="compass" aria-label="Explore the contour map" title="Explore the contour map" hidden>
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
-                <path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-2.5 5.5L8 16l2.5-5.5Z" />
-              </svg>
-            </button>
           </div>
+          <p class="role">Senior Platform Engineer &amp; CTO</p>
           <p class="lead">
             I run cloud infrastructure for healthcare teams at Wolters Kluwer. At Verde Field, I lead
             engineering for a platform that helps farmers in West Africa make sense of environmental data.
@@ -200,7 +222,7 @@
                     </g>
                   </svg>
                 </button>
-                <h3>AI agents for platform work</h3>
+                <h3><small>01 / Automation</small>AI agents for platform work</h3>
                 <p>
                   I built an agent that checks EC2 instances before and after a Windows Server upgrade. I used
                   it to upgrade 10+ instances to Windows Server 2022 and saved hours of manual checks.
@@ -276,7 +298,7 @@
                     </g>
                   </svg>
                 </button>
-                <h3>PaceFolio</h3>
+                <h3><small>02 / Product</small>PaceFolio</h3>
                 <p>
                   I used to track my investments in Excel. I built PaceFolio to compare my plan with actual
                   returns across the UK, US and Nigerian markets.
@@ -440,7 +462,9 @@
                   <td>Change-gate agent</td>
                   <td>Change-management steps for deployment pipelines</td>
                   <td>Builder</td>
-                  <td><span class="tag live">Tested on a live pipeline</span></td>
+                  <td>
+                    <span class="tag live">Tested on a live pipeline</span>
+                  </td>
                   <td>Azure DevOps</td>
                 </tr>
                 <tr>
@@ -680,6 +704,11 @@
         <div class="wrap">
           <div class="toyline">
             <h2>Writing</h2>
+            <a href="https://blogs.petersonwoko.com/"
+              >Read my blog
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
             <button
               id="plane"
               class="toy"
@@ -839,7 +868,8 @@
             </ul>
           </details>
           <p class="bylines">
-            Find my writing on <a href="https://medium.com/@petersonwoko">Medium</a>,
+            Find my writing on
+            <a href="https://medium.com/@petersonwoko">Medium</a>,
             <a href="https://dev.to/petersonwoko">DEV</a> and
             <a href="https://builder.aws.com/community/@peterson">AWS Builder Center</a>.
           </p>
@@ -1056,7 +1086,9 @@
                 >Engineering opportunities</a
               >
             </li>
-            <li><a href="mailto:petersonwoko@gmail.com?subject=Consulting">Consulting</a></li>
+            <li>
+              <a href="mailto:petersonwoko@gmail.com?subject=Consulting">Consulting</a>
+            </li>
             <li>
               <a href="mailto:petersonwoko@gmail.com?subject=Conference%20speaking">Conference speaking</a>
             </li>
@@ -1065,9 +1097,14 @@
                 >Technical collaboration</a
               >
             </li>
-            <li><a href="mailto:petersonwoko@gmail.com?subject=Hello">Just saying hello</a></li>
+            <li>
+              <a href="mailto:petersonwoko@gmail.com?subject=Hello">Just saying hello</a>
+            </li>
           </ul>
-          <p class="fine">Or write to <a href="mailto:petersonwoko@gmail.com">petersonwoko@gmail.com</a>.</p>
+          <p class="fine">
+            Or write to
+            <a href="mailto:petersonwoko@gmail.com">petersonwoko@gmail.com</a>.
+          </p>
         </div>
       </section>
     </main>
