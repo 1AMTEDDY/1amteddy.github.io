@@ -18,8 +18,8 @@ function contours(canvas) {
   ctx.scale(ratio, ratio);
   const toy = canvas === map;
   ctx.strokeStyle = getComputedStyle(compass).getPropertyValue("--link");
-  const x = w * (toy ? peak.x : 0.61);
-  const y = h * (toy ? peak.y : 0.45);
+  const x = w * (toy ? peak.x : 0.03);
+  const y = h * (toy ? peak.y : 0.69);
   const size = Math.max(w, h);
   // Nested rings interpolate between the summit and a fixed, uneven base.
   for (let i = 1; i <= (toy ? 28 : 60); i++) {
@@ -42,6 +42,14 @@ function contours(canvas) {
     ctx.globalAlpha = i % 5 === 0 ? 0.95 : 0.55;
     ctx.lineWidth = i % 5 === 0 ? 1.3 : 0.8;
     ctx.stroke();
+  }
+  if (!toy) {
+    // Repeat the relief on the opposite margin of the sheet.
+    ctx.globalAlpha = 1;
+    ctx.clearRect(w / 2, 0, w / 2, h);
+    ctx.translate(w, h);
+    ctx.rotate(Math.PI);
+    ctx.drawImage(canvas, 0, 0, canvas.width / 2, canvas.height, 0, 0, w / 2, h);
   }
   if (toy) {
     ctx.fillStyle = ctx.strokeStyle;
@@ -78,7 +86,12 @@ map.onpointermove = (e) => {
   if (map.hasPointerCapture(e.pointerId)) moveSummit(e);
 };
 map.onkeydown = (e) => {
-  const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  const delta = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+  }[e.key];
   if (!delta) return;
   e.preventDefault();
   peak.x = bound(peak.x + delta[0] * 0.04);

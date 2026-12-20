@@ -1,35 +1,35 @@
 @font-face {
-  font-family: "Source Serif 4";
-  src: url(assets/fonts/source-serif.woff2) format("woff2");
-  font-weight: 200 900;
+  font-family: "Barlow Condensed";
+  src: url(assets/fonts/barlow-condensed.woff2) format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Hanken Grotesk";
-  src: url(assets/fonts/hanken.woff2) format("woff2");
-  font-weight: 100 900;
+  font-family: "DM Sans";
+  src: url(assets/fonts/dm-sans.woff2) format("woff2");
+  font-weight: 400 800;
   font-display: swap;
 }
 
 :root {
   color-scheme: dark;
-  --bg: #14111f;
-  --surface: #1e1933;
-  --ink: #eeebf7;
-  --muted: #a9a3be;
-  --line: #362e58;
-  --lead: #d6d2e6;
-  --edge: #443b68;
-  --link: #bba6ff;
-  --action: #6d45ea;
-  --hover: #5a33cf;
-  --violet: #5b34d6;
-  --lavender: #bba6ff;
+  --bg: #111724;
+  --surface: #1c2637;
+  --ink: #f8f7ed;
+  --muted: #bac2d0;
+  --line: #344258;
+  --lead: #dce1ea;
+  --edge: #526077;
+  --link: #c9f066;
+  --action: #c9f066;
+  --hover: #d9fa95;
+  --accent: #2448dc;
+  --highlight: #c9f066;
   --paper: #fff;
-  --chalk: #ece6fb;
-  --night: #14111f;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --chalk: #e6eaf3;
+  --night: #111724;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --sans: "DM Sans", system-ui, sans-serif;
   --section: clamp(48px, 6vw, 80px);
   --gap: clamp(20px, 3vw, 40px);
   --small: 0.93rem;
@@ -38,16 +38,16 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f5f4f8;
+  --bg: #f7f6ed;
   --surface: var(--paper);
-  --ink: #16141f;
-  --muted: #5a5769;
-  --line: #e0dde9;
-  --lead: #2b283a;
-  --edge: #cfcbdd;
-  --link: #4521b5;
-  --action: var(--violet);
-  --hover: #4521b5;
+  --ink: #111724;
+  --muted: #46546a;
+  --line: #cdd2d8;
+  --lead: #303c50;
+  --edge: #8490a2;
+  --link: #1736af;
+  --action: var(--accent);
+  --hover: #1736af;
 }
 *,
 *::before,
@@ -68,7 +68,7 @@ body {
   font: 400 1.075rem/1.55 var(--sans);
 }
 ::selection {
-  background: var(--lavender);
+  background: var(--highlight);
   color: var(--night);
 }
 :focus-visible {
@@ -129,7 +129,7 @@ button,
 h1,
 h2,
 h3 {
-  font: 550 1em/1.08 var(--serif);
+  font: 550 1em/1.08 var(--display);
   letter-spacing: -0.03em;
   color: var(--ink);
   margin: 0;
@@ -193,11 +193,10 @@ footer .wrap {
 }
 .brand {
   color: var(--ink);
-  font: 700 2.2rem/1 var(--serif);
+  font: 700 2.2rem/1 var(--display);
   letter-spacing: -0.04em;
   margin-right: auto;
 }
-.brand span,
 h1 span,
 .role,
 #clock {
@@ -497,7 +496,7 @@ small,
   display: block;
 }
 .more summary {
-  font: 550 1.55rem var(--serif);
+  font: 550 1.55rem var(--display);
 }
 .more details {
   padding-block: 6px;
@@ -954,7 +953,7 @@ dialog output {
   min-height: 44px;
 }
 
-/* Glass surfaces pick up the violet field behind them. */
+/* Glass surfaces pick up the background tint. */
 :root {
   --glass-line: color-mix(in srgb, var(--ink) 17%, transparent);
   --glint: rgb(255 255 255 / 0.28);
@@ -962,10 +961,10 @@ dialog output {
     145deg,
     rgb(255 255 255 / 0.11),
     rgb(255 255 255 / 0.025) 65%,
-    rgb(187 166 255 / 0.09)
+    rgb(141 170 255 / 0.09)
   );
   --rim:
-    inset 0 1px 1px var(--glint), inset 0 -1px 1px rgb(187 166 255 / 0.16), 0 10px 28px rgb(12 6 32 / 0.14);
+    inset 0 1px 1px var(--glint), inset 0 -1px 1px rgb(141 170 255 / 0.16), 0 10px 28px rgb(12 6 32 / 0.14);
   --spring: cubic-bezier(0.24, 1.32, 0.46, 1);
 }
 :root[data-theme="light"] {
@@ -974,7 +973,7 @@ dialog output {
     135deg,
     rgb(255 255 255 / 0.89),
     rgb(255 255 255 / 0.42) 68%,
-    rgb(187 166 255 / 0.18)
+    rgb(141 170 255 / 0.18)
   );
 }
 .top {
@@ -987,13 +986,13 @@ dialog output {
 .hero,
 .tp {
   background:
-    radial-gradient(ellipse 42% 74% at 79% 46%, rgb(109 69 234 / 0.26), transparent),
-    radial-gradient(ellipse 35% 75% at 100% 85%, rgb(193 122 241 / 0.16), transparent);
+    radial-gradient(ellipse 42% 74% at 79% 46%, rgb(36 72 220 / 0.26), transparent),
+    radial-gradient(ellipse 35% 75% at 100% 85%, rgb(45 110 240 / 0.16), transparent);
 }
 #speaking,
 #community,
 .contact {
-  background: radial-gradient(ellipse at 72% 45%, rgb(109 69 234 / 0.14), transparent 64%);
+  background: radial-gradient(ellipse at 72% 45%, rgb(36 72 220 / 0.14), transparent 64%);
 }
 .touch,
 .btn:not(.solid),
@@ -1041,7 +1040,7 @@ dialog output {
     145deg,
     var(--glint),
     transparent 40%,
-    rgb(187 166 255 / 0.19) 65%,
+    rgb(141 170 255 / 0.19) 65%,
     var(--glint)
   );
 }
@@ -1070,7 +1069,7 @@ dialog output {
 }
 
 #work {
-  background: radial-gradient(ellipse 50% 32% at 30% 40%, rgb(109 69 234 / 0.18), transparent);
+  background: radial-gradient(ellipse 50% 32% at 30% 40%, rgb(36 72 220 / 0.18), transparent);
 }
 .spotlight::before {
   content: "";
@@ -1111,7 +1110,7 @@ dialog output {
 }
 @media (max-width: 740px) {
   .hero {
-    background: radial-gradient(ellipse 72% 40% at 50% 24%, rgb(109 69 234 / 0.3), transparent);
+    background: radial-gradient(ellipse 72% 40% at 50% 24%, rgb(36 72 220 / 0.3), transparent);
   }
   .portrait::before {
     inset: -9px;
@@ -1227,7 +1226,7 @@ dialog output {
   stroke: none;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 5px 5px #1108324d);
+  filter: drop-shadow(0 5px 5px #0a1b384d);
 }
 .toyline {
   display: flex;
@@ -1384,4 +1383,257 @@ dialog output {
     width: 48px;
     height: 48px;
   }
+}
+
+/* Portfolio masthead and project index */
+.atlas .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 850 1rem var(--sans);
+  letter-spacing: 0.04em;
+}
+.atlas .brand svg,
+.atlas nav a:last-of-type {
+  color: var(--link);
+}
+@media (min-width: 961px) {
+  .atlas nav {
+    margin: 0;
+    gap: clamp(10px, 1.5vw, 24px);
+  }
+  .atlas .top .wrap {
+    gap: 16px;
+  }
+}
+.hero {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.hero canvas {
+  width: 44%;
+  opacity: 0.45;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 38%);
+  grid-template-rows: repeat(5, auto);
+  column-gap: clamp(32px, 6vw, 96px);
+  align-content: center;
+  align-items: start;
+  padding-block: clamp(45px, 6vw, 86px);
+  text-align: left;
+}
+.hero h1 {
+  font-size: clamp(5.5rem, 10.5vw, 10rem);
+  font-weight: 700;
+  line-height: 0.79;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+.hero h1 span {
+  display: block;
+  color: var(--link);
+}
+.hero .role {
+  margin: 0 0 10px;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+.hero .lead {
+  margin: 0 0 24px;
+  font-size: clamp(1rem, 1.3vw, 1.17rem);
+  text-wrap: pretty;
+}
+.hero .portrait {
+  align-self: center;
+  width: 100%;
+  padding: clamp(12px, 2.7vw, 38px);
+  isolation: isolate;
+  background: var(--accent);
+  border-radius: 4px;
+  box-shadow: 10px 10px 0 var(--highlight);
+  margin: 0;
+}
+.hero .portrait::before {
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    to right, transparent 0 23px, rgb(255 255 255 / 0.2) 23px 24px
+  );
+  z-index: -1;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.hero .photo {
+  border-radius: 2px;
+  background: #c8d3fc;
+  outline: 0;
+}
+.hero .photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+.hero #compass {
+  right: 8px;
+  bottom: 8px;
+}
+:root:not([data-theme="light"]) .btn.solid,
+:root:not([data-theme="light"]) #compass:hover {
+  color: var(--night);
+}
+@media (max-width: 740px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(85px, 28%);
+    gap: 0 12px;
+    padding-block: 35px 34px;
+  }
+  .hero h1 {
+    align-self: center;
+    font-size: clamp(2.95rem, 13vw, 5.8rem);
+    margin-bottom: 14px;
+  }
+  .hero .portrait {
+    position: relative;
+    grid-area: 1/2;
+    margin-bottom: 14px;
+    padding: 7px;
+    box-shadow: 5px 5px 0 var(--highlight);
+  }
+  .hero #compass {
+    right: -6px;
+    bottom: -9px;
+  }
+  .hero .role, .hero .lead, .hero .cta, .hero .social {
+    grid-column: 1/-1;
+  }
+  .hero .role {
+    margin-top: 13px;
+  }
+}
+#work {
+  background: none;
+}
+.work {
+  display: block;
+}
+.work article {
+  background: none;
+  border: none;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 32px 0;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  column-gap: 5%;
+}
+.work article > * {
+  grid-column: 2;
+}
+.work article h3 {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.09;
+}
+.work h3 small {
+  display: block;
+  color: var(--link);
+  font: 650 0.82rem var(--sans);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+.work article .toy {
+  grid-column: 1;
+  right: 0;
+  top: 20px;
+}
+.work article > a {
+  justify-self: start;
+}
+@media (max-width: 740px) {
+  .work article { display: block; }
+}
+@media (max-width: 430px) {
+  .atlas .brand {
+    font-size: 0.85rem;
+    gap: 3px;
+  }
+  .atlas .brand svg {
+    width: 26px;
+  }
+  .atlas .top .wrap {
+    gap: 4px;
+  }
+}
+.atlas nav a:last-of-type,
+.toyline a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+@media (min-width: 741px) {
+  .work article .toy {
+    grid-column: auto;
+    left: calc(40% - 54px);
+    right: auto;
+  }
+}
+@media (max-width: 380px) {
+  .atlas .touch {
+    padding-inline: 6px;
+    font-size: 0.87rem;
+  }
+  .atlas .brand {
+    letter-spacing: 0;
+  }
+  .atlas .brand svg {
+    width: 19px;
+  }
+}
+
+/* The stepped mark rises in three blocks, like a trace on a monitoring chart. */
+.brand-mark {
+  display: inline-block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: #2448dc;
+  border-radius: 5px;
+  position: relative;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: var(--highlight);
+  clip-path: polygon(0 66%, 33% 66%, 33% 33%, 66% 33%, 66% 0, 100% 0, 100% 100%, 0 100%);
+}
+.brand-name {
+  color: var(--ink);
+  font: 700 1.23rem/1 var(--display);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.top .brand { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 410px) {
+  .top .brand-name { font-size: 0.9rem; letter-spacing: 0; }
+  .top .touch { padding-inline: 8px; font-size: 0.83rem; }
+  .top .touch svg { display: none; }
+  .top .brand-mark { width: 23px; height: 23px; }
+  .top .brand-mark::after { inset: 4px; }
 }
