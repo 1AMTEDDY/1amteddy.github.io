@@ -673,7 +673,7 @@ dialog h2 {
   margin: 4px 0 16px;
   font-size: 2rem;
 }
-dialog form {
+dialog form[method="dialog"] {
   float: right;
 }
 dialog button {
@@ -1341,6 +1341,7 @@ dialog output {
   font-weight: 600;
 }
 #command {
+  clear: both;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1352,6 +1353,7 @@ dialog output {
   min-width: 0;
 }
 #command input {
+  min-width: 0;
   font: inherit;
   font-size: 1rem;
   color: var(--ink);
@@ -1359,6 +1361,16 @@ dialog output {
   border: 1px solid var(--edge);
   padding: 8px;
   border-radius: 8px;
+}
+@media (max-width: 480px) {
+  #console h2 {
+    font-size: clamp(1.25rem, 5.8vw, 1.625rem);
+    padding-block: 6px;
+    margin-bottom: 8px;
+  }
+  #console output {
+    margin-top: 10px;
+  }
 }
 #command button {
   align-self: flex-end;
