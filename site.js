@@ -52,8 +52,9 @@ if (document.querySelector(".hero")) {
   function currentSection() {
     const current = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.35).pop();
     links.forEach((link) => {
-      if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+      if (current && link.hash === "#" + current.id) {
+        if (!link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
+      } else link.removeAttribute("aria-current");
     });
   }
   currentSection();
@@ -77,3 +78,68 @@ if (document.querySelector(".hero")) {
     views.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === button));
   };
 }
+
+// A translucent lens follows pointer, keyboard focus and the current section.
+const lens = document.createElement("span");
+lens.className = "nav-lens";
+lens.setAttribute("aria-hidden", "true");
+nav.append(lens);
+function alignLens() {
+  const link =
+    nav.querySelector("a:focus-visible") ||
+    nav.querySelector("a:hover") ||
+    nav.querySelector("[aria-current]");
+  lens.style.opacity = link ? 1 : 0;
+  if (!link) return;
+  lens.style.width = link.offsetWidth + 24 + "px";
+  lens.style.transform = "translateX(" + (link.offsetLeft - 12) + "px)";
+}
+for (const event of ["pointerover", "pointerleave", "focusin", "focusout"]) {
+  nav.addEventListener(event, () => requestAnimationFrame(alignLens));
+}
+new ResizeObserver(alignLens).observe(nav);
+new MutationObserver(alignLens).observe(nav, {
+  subtree: true,
+  attributes: true,
+  attributeFilter: ["aria-current"],
+});
+alignLens();
+
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (motion.matches) entry.target.classList.add("revealed");
+      }
+    },
+    { rootMargin: "0px 0px -4% 0px" },
+  );
+  document
+    .querySelectorAll(".sec h2,.work article,.spk,.exp > li,.posts > li,.aws,.about,.contact,.tp h1")
+    .forEach((el) => observer.observe(el));
+}
+document.querySelectorAll(".work article,.spk,.mailcard,.aws,.hero").forEach((el) => {
+  const hero = el.classList.contains("hero");
+  if (!hero) el.classList.add("spotlight");
+  el.addEventListener("pointermove", (e) => {
+    if (!motion.matches || e.pointerType !== "mouse") return;
+    const box = el.getBoundingClientRect();
+    const x = e.clientX - box.left,
+      y = e.clientY - box.top;
+    if (hero) {
+      el.style.setProperty("--dx", (x / box.width - 1) * 18 + "px");
+      el.style.setProperty("--dy", (y / box.height - 0.5) * 18 + "px");
+    } else {
+      el.style.setProperty("--px", x + "px");
+      el.style.setProperty("--py", y + "px");
+    }
+  });
+  if (hero)
+    el.addEventListener("pointerleave", () => {
+      el.style.removeProperty("--dx");
+      el.style.removeProperty("--dy");
+    });
+});

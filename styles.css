@@ -336,8 +336,7 @@ nav a[aria-current] {
   filter: grayscale(1);
   mix-blend-mode: multiply;
 }
-#compass,
-#play {
+#compass {
   position: absolute;
   border-radius: 50%;
   background: var(--bg);
@@ -352,8 +351,7 @@ nav a[aria-current] {
   height: 32px;
   stroke-width: 1.25;
 }
-#compass:hover,
-#play:hover {
+#compass:hover {
   color: var(--paper);
   background: var(--action);
 }
@@ -429,31 +427,6 @@ footer {
 }
 .more {
   grid-column: 1/-1;
-}
-.cover {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 56/29;
-  border-radius: var(--radius);
-  margin-bottom: 26px;
-}
-.flow {
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-.shot {
-  background: var(--chalk);
-  padding: 7% 7% 0;
-}
-.shot img {
-  border-radius: 8px 8px 0 0;
-  box-shadow: 0 12px 32px #14111f26;
-}
-#play {
-  right: 16px;
-  bottom: 16px;
-  width: 44px;
-  height: 44px;
 }
 .work h3,
 .spk h3,
@@ -895,9 +868,7 @@ dialog output {
   .workhead h2 {
     font-size: 1.85rem;
   }
-  .cover {
-    margin-bottom: 18px;
-  }
+
   .brand {
     font-size: 1.8rem;
   }
@@ -982,10 +953,423 @@ dialog output {
   align-items: center;
   min-height: 44px;
 }
+
+/* Glass surfaces pick up the violet field behind them. */
+:root {
+  --glass-line: color-mix(in srgb, var(--ink) 17%, transparent);
+  --glint: rgb(255 255 255 / 0.28);
+  --glass: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 0.11),
+    rgb(255 255 255 / 0.025) 65%,
+    rgb(187 166 255 / 0.09)
+  );
+  --rim:
+    inset 0 1px 1px var(--glint), inset 0 -1px 1px rgb(187 166 255 / 0.16), 0 10px 28px rgb(12 6 32 / 0.14);
+  --spring: cubic-bezier(0.24, 1.32, 0.46, 1);
+}
+:root[data-theme="light"] {
+  --glint: rgb(255 255 255 / 0.95);
+  --glass: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.89),
+    rgb(255 255 255 / 0.42) 68%,
+    rgb(187 166 255 / 0.18)
+  );
+}
+.top {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px var(--glint);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+.hero,
+.tp {
+  background:
+    radial-gradient(ellipse 42% 74% at 79% 46%, rgb(109 69 234 / 0.26), transparent),
+    radial-gradient(ellipse 35% 75% at 100% 85%, rgb(193 122 241 / 0.16), transparent);
+}
+#speaking,
+#community,
+.contact {
+  background: radial-gradient(ellipse at 72% 45%, rgb(109 69 234 / 0.14), transparent 64%);
+}
+.touch,
+.btn:not(.solid),
+.spk,
+.mailcard,
+.work article,
+.aws,
+.views,
+.meta,
+.portrait::before,
+.nav-lens {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--rim);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+.touch,
+.btn {
+  border-radius: 100px;
+}
+.btn.solid {
+  background-image: linear-gradient(178deg, #ffffff20, transparent 50%);
+  box-shadow:
+    inset 0 1px 1px #ffffff66,
+    0 8px 24px -8px var(--action);
+}
+.touch:hover,
+.btn:not(.solid):hover {
+  border-color: var(--link);
+}
+.views {
+  border-radius: 30px;
+  padding: 4px;
+}
+.vbtn {
+  border-radius: 24px;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    var(--glint),
+    transparent 40%,
+    rgb(187 166 255 / 0.19) 65%,
+    var(--glint)
+  );
+}
+.photo {
+  position: relative;
+  outline-offset: 0;
+  outline-color: var(--glint);
+}
+#compass {
+  background: var(--glass), color-mix(in srgb, var(--bg) 80%, transparent);
+  box-shadow: var(--rim);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.spk,
+.mailcard,
+.work article,
+.aws,
+.meta {
+  border-radius: 22px;
+  padding: clamp(20px, 2.3vw, 32px);
+  position: relative;
+}
+.work {
+  align-items: start;
+}
+
+#work {
+  background: radial-gradient(ellipse 50% 32% at 30% 40%, rgb(109 69 234 / 0.18), transparent);
+}
+.spotlight::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--px) var(--py), rgb(183 156 255 / 0.2), transparent);
+  opacity: 0;
+}
+@media (min-width: 961px) {
+  nav {
+    position: relative;
+    isolation: isolate;
+  }
+  nav:has(.nav-lens) a[aria-current] {
+    box-shadow: none;
+  }
+  .nav-lens {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    left: 0;
+    top: 1px;
+    height: 42px;
+    border-radius: 24px;
+    opacity: 0;
+  }
+}
 @media (max-width: 960px) {
-  #play {
-    top: 8px;
-    right: 8px;
-    bottom: auto;
+  .nav-lens {
+    display: none;
+  }
+  #menu:not([hidden]) + nav {
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    box-shadow: var(--rim);
+  }
+}
+@media (max-width: 740px) {
+  .hero {
+    background: radial-gradient(ellipse 72% 40% at 50% 24%, rgb(109 69 234 / 0.3), transparent);
+  }
+  .portrait::before {
+    inset: -9px;
+  }
+  .views {
+    padding: 2px;
+  }
+  .workhead {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-lens {
+    transition:
+      transform 0.42s var(--spring),
+      width 0.32s var(--ease),
+      opacity 0.16s;
+  }
+  .hero h1 {
+    animation: lift 0.75s var(--ease);
+  }
+  .hero .role {
+    animation: lift 0.8s 0.08s var(--ease) backwards;
+  }
+  .hero .lead {
+    animation: lift 0.8s 0.16s var(--ease) backwards;
+  }
+  .hero .cta,
+  .hero .social {
+    animation: lift 0.8s 0.22s var(--ease) backwards;
+  }
+  .portrait {
+    animation: arrive 1.1s var(--ease);
+  }
+  .hero canvas {
+    animation: survey 1.85s var(--ease);
+    transform: translate(var(--dx, 0), var(--dy, 0));
+    transition: transform 0.85s var(--ease);
+  }
+  .revealed,
+  details[open] > :not(summary) {
+    animation: lift 0.52s var(--ease);
+  }
+  .spotlight::before {
+    transition: opacity 0.28s;
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+  .photo img {
+    transition: filter 0.55s var(--ease);
+  }
+  .portrait:hover img,
+  .portrait:focus-within img {
+    filter: grayscale(0);
+  }
+  .touch svg,
+  .btn svg,
+  .posts svg {
+    transition: transform 0.36s var(--spring);
+  }
+  .touch:hover svg,
+  .posts a:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .hero .btn:hover svg {
+    transform: translateY(3px);
+  }
+  @keyframes lift {
+    from {
+      opacity: 0.1;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.18;
+      transform: translateY(22px) scale(0.93);
+    }
+  }
+  @keyframes survey {
+    from {
+      opacity: 0;
+      clip-path: circle(0% at 61% 45%);
+    }
+    to {
+      clip-path: circle(84% at 61% 45%);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .top,
+  .spk,
+  .mailcard,
+  .work article,
+  .aws,
+  .meta,
+  .views,
+  .nav-lens {
+    background: var(--surface);
+  }
+}
+
+/* Objects that lead to small interactive experiments. */
+.toy {
+  width: 54px;
+  height: 54px;
+  position: relative;
+  z-index: 1;
+  flex: none;
+}
+.toy svg {
+  stroke: none;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 5px #1108324d);
+}
+.toyline {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+  align-self: start;
+}
+.toyline h2 {
+  margin: 0;
+}
+.work article .toy {
+  position: absolute;
+  top: -15px;
+  right: 14px;
+}
+.work article h3 {
+  padding-right: 42px;
+  text-wrap: initial;
+}
+.work article {
+  min-width: 0;
+}
+#sun {
+  float: right;
+  margin-left: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toy svg {
+    transition: transform 0.38s var(--spring);
+  }
+  .toy:hover svg,
+  .toy:focus-visible svg {
+    transform: scale(1.14) rotate(12deg);
+  }
+  .toy.drift svg {
+    animation: float 2.35s ease-in-out 2;
+  }
+  #coin.drift svg,
+  #shell.drift svg {
+    animation-delay: 0.28s;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    50% {
+      translate: 0 -7px;
+      rotate: -8deg;
+    }
+  }
+  #plane:hover svg {
+    transform: translate(4px, -6px) rotate(-9deg);
+  }
+}
+.previews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.more details > .previews:not(summary) {
+  max-width: none;
+}
+.preview {
+  display: block;
+  margin: 0 0 18px;
+  cursor: zoom-in;
+}
+.preview img,
+.diagram,
+#viewer img {
+  border-radius: var(--radius);
+}
+.preview:hover img {
+  outline: 2px solid var(--link);
+}
+.labs {
+  display: inline-block;
+  margin-right: 24px;
+  padding-block: 12px;
+}
+#viewer {
+  width: min(1180px, 96vw);
+}
+#viewer img {
+  max-height: 70dvh;
+  object-fit: contain;
+}
+#viewer h2 {
+  font-size: 1.4rem;
+}
+.diagram {
+  max-height: 22vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 12px;
+}
+dialog input {
+  display: block;
+  accent-color: var(--action);
+  width: 100%;
+  min-height: 44px;
+}
+dialog label b {
+  color: var(--link);
+  float: right;
+}
+dialog output {
+  font-weight: 600;
+}
+#command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#command label {
+  font-family: monospace;
+  flex: 1;
+  color: var(--link);
+  min-width: 0;
+}
+#command input {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 8px;
+  border-radius: 8px;
+}
+#command button {
+  align-self: flex-end;
+}
+@media (max-width: 620px) {
+  .previews {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .toy {
+    width: 48px;
+    height: 48px;
   }
 }

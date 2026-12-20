@@ -125,3 +125,89 @@ play.onclick = () => {
   drawServers();
   deployment.showModal();
 };
+
+// Let each object move briefly as it comes into view, then settle.
+if ("IntersectionObserver" in window) {
+  const toys = new IntersectionObserver((entries) => {
+    for (const entry of entries) entry.target.classList.toggle("drift", entry.isIntersecting);
+  });
+  document.querySelectorAll(".toy").forEach((button) => toys.observe(button));
+}
+const byId = (id) => document.getElementById(id);
+function openToy(id, target, onOpen) {
+  const button = byId(id);
+  button.hidden = false;
+  button.onclick = () => {
+    byId(target).showModal();
+    onOpen();
+  };
+}
+
+const viewer = byId("viewer");
+document.querySelectorAll(".preview").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const img = viewer.querySelector("img");
+    img.src = link.href;
+    img.alt = link.querySelector("img").alt;
+    byId("viewer-title").textContent = img.alt;
+    viewer.showModal();
+  });
+});
+
+const articles = [...document.querySelectorAll(".posts a")];
+function surprise() {
+  const target = byId("pick");
+  const options = articles.filter((a) => a.href !== target.href);
+  const chosen = options[Math.floor(Math.random() * options.length)] || articles[0];
+  target.href = chosen.href;
+  target.textContent = chosen.querySelector("span").textContent;
+}
+openToy("plane", "reading", surprise);
+byId("again").onclick = surprise;
+
+const money = new Intl.NumberFormat("en-NG", {
+  style: "currency",
+  currency: "NGN",
+  maximumFractionDigits: 0,
+});
+function calculator(button, id, calculate) {
+  const dialog = byId(id);
+  const update = () => {
+    const values = [...dialog.querySelectorAll("input")].map((input) => input.valueAsNumber);
+    dialog.querySelector("output").textContent = calculate(...values);
+  };
+  dialog.oninput = update;
+  openToy(button, id, update);
+}
+calculator("coin", "savings", (amount, months) => {
+  byId("amount").textContent = money.format(amount);
+  byId("months").textContent = months;
+  return "Total saved · " + money.format(amount * months);
+});
+calculator("sun", "solar", (kwh, watts) => {
+  byId("capacity").textContent = kwh + " kWh";
+  byId("watts").textContent = watts + " W";
+  const minutes = Math.round((kwh * 900 * 60) / watts);
+  return "Estimated runtime · " + Math.floor(minutes / 60) + "h " + (minutes % 60) + "m";
+});
+
+const command = byId("command");
+const promptInput = command.querySelector("input");
+openToy("shell", "console", () => promptInput.focus());
+command.onsubmit = (e) => {
+  e.preventDefault();
+  const responses = new Map([
+    ["whoami", "Peterson Nwoko, platform engineer, CTO and geographer in Lagos."],
+    ["stack", "AWS, Azure, Kubernetes, Terraform, Python and Go."],
+    ["date", new Date().toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " · Lagos"],
+    ["help", "Available commands: whoami, stack, date, solar, clear."],
+    ["solar", "Look for a little sun in About me."],
+    ["clear", ""],
+  ]);
+  byId("console").querySelector("output").textContent =
+    responses.get(promptInput.value.trim().toLowerCase()) ?? "Unknown command. Try help.";
+  promptInput.value = "";
+  promptInput.focus();
+};

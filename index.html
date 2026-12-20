@@ -166,24 +166,40 @@
           <div id="gallery">
             <div class="work">
               <article>
-                <div class="cover flow">
-                  <img
-                    src="assets/pipeline.svg"
-                    alt="Rolling upgrade from the load balancer to three servers"
-                    width="560"
-                    height="290"
-                  />
-                  <button
-                    id="play"
-                    title="Try a rolling upgrade"
-                    aria-label="Play the rolling upgrade challenge"
-                    hidden
-                  >
-                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
-                      <path d="M7 4l13 8-13 8Z" />
-                    </svg>
-                  </button>
-                </div>
+                <button
+                  id="play"
+                  class="toy"
+                  aria-label="Play Keep it live"
+                  title="Play Keep it live"
+                  aria-haspopup="dialog"
+                  hidden
+                >
+                  <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true" stroke="none">
+                    <defs>
+                      <linearGradient id="playG" x2=".55" y2="1">
+                        <stop stop-color="#fffaff" />
+                        <stop offset=".54" stop-color="#c7b4ff" />
+                        <stop offset="1" stop-color="#7751e4" />
+                      </linearGradient>
+                    </defs>
+                    <g transform="rotate(9 32 32)">
+                      <g transform="translate(0 22)">
+                        <path fill="url(#playG)" d="M6 15 21 4h35q3 0 3 4v13L44 33H9q-4 0-4-4V18Z" />
+                        <path fill="#6644c4" d="M44 17 59 6v15L44 33Z" />
+                        <rect x="6" y="16" width="38" height="16" rx="4" fill="#32255a" />
+                        <path stroke="#c1aaff" stroke-width="3" d="M12 24h14" />
+                        <circle cx="36" cy="24" r="3" fill="#82ffc6" />
+                      </g>
+                      <g transform="translate(0 3)">
+                        <path fill="url(#playG)" d="M6 15 21 4h35q3 0 3 4v13L44 33H9q-4 0-4-4V18Z" />
+                        <path fill="#6644c4" d="M44 17 59 6v15L44 33Z" />
+                        <rect x="6" y="16" width="38" height="16" rx="4" fill="#32255a" />
+                        <path stroke="#c1aaff" stroke-width="3" d="M12 24h14" />
+                        <circle cx="36" cy="24" r="3" fill="#82ffc6" />
+                      </g>
+                    </g>
+                  </svg>
+                </button>
                 <h3>AI agents for platform work</h3>
                 <p>
                   I built an agent that checks EC2 instances before and after a Windows Server upgrade. I used
@@ -228,15 +244,38 @@
                 ></a>
               </article>
               <article>
-                <div class="cover shot">
-                  <img
-                    src="assets/app-desktop.webp"
-                    width="1280"
-                    height="720"
-                    alt="PaceFolio's Stocks space showing a bar chart of yearly returns for stocks, gold, bonds and Bitcoin"
-                    loading="lazy"
-                  />
-                </div>
+                <button
+                  id="coin"
+                  class="toy"
+                  aria-label="Try the savings calculator"
+                  title="Try the savings calculator"
+                  aria-haspopup="dialog"
+                  hidden
+                >
+                  <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true" stroke="none">
+                    <defs>
+                      <linearGradient id="coinG" x2=".55" y2="1">
+                        <stop stop-color="#fffaff" />
+                        <stop offset=".54" stop-color="#c7b4ff" />
+                        <stop offset="1" stop-color="#7751e4" />
+                      </linearGradient>
+                    </defs>
+                    <g transform="rotate(18 32 32)">
+                      <ellipse cx="35" cy="32" rx="22" ry="28" fill="#ba6b25" />
+                      <ellipse cx="30" cy="32" rx="22" ry="28" fill="#ffce70" />
+                      <ellipse
+                        cx="30"
+                        cy="32"
+                        rx="18"
+                        ry="24"
+                        fill="#efa132"
+                        stroke="#fff2ae"
+                        stroke-width="2"
+                      />
+                      <path d="M23 43V21l13 22V21M19 29h21M19 35h21" stroke="#fff9d2" stroke-width="3" />
+                    </g>
+                  </svg>
+                </button>
                 <h3>PaceFolio</h3>
                 <p>
                   I used to track my investments in Excel. I built PaceFolio to compare my plan with actual
@@ -244,6 +283,17 @@
                 </p>
                 <details>
                   <summary>Inside the money tracker</summary>
+                  <a
+                    class="preview"
+                    href="assets/app-desktop.webp"
+                    aria-label="Enlarge PaceFolio’s stock returns chart"
+                    ><img
+                      src="assets/app-desktop.webp"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      alt="PaceFolio’s stock returns chart"
+                  /></a>
                   <ul>
                     <li>Three spaces: Save, Stocks and Web3.</li>
                     <li>No bank link, no ads and no tracking.</li>
@@ -262,7 +312,7 @@
               </article>
               <div class="more">
                 <details>
-                  <summary>Verde Field</summary>
+                  <summary>Verde Field &amp; Verde Field Labs</summary>
                   <p class="kind">CTO. Founded in January 2026.</p>
                   <p>
                     We build environmental intelligence for West Africa. Field reports, weather data and
@@ -273,6 +323,34 @@
                     I lead technology and engineering. My geography degree is a big part of how I think about
                     it.
                   </p>
+                  <p>
+                    Verde Field Labs is our research arm. We’re testing how field data, sensors and AI can
+                    help people manage their farms.
+                  </p>
+                  <div class="previews">
+                    <a
+                      class="preview"
+                      href="assets/verde-dashboard.webp"
+                      aria-label="Enlarge Verde Field Labs dashboard with figures redacted"
+                      ><img
+                        src="assets/verde-dashboard.webp"
+                        width="1628"
+                        height="966"
+                        loading="lazy"
+                        alt="Verde Field Labs dashboard with figures redacted" /></a
+                    ><a
+                      class="preview"
+                      href="assets/verde-products.webp"
+                      aria-label="Enlarge Verde Field Labs products"
+                      ><img
+                        src="assets/verde-products.webp"
+                        width="1366"
+                        height="840"
+                        loading="lazy"
+                        alt="Verde Field Labs products"
+                    /></a>
+                  </div>
+                  <a class="labs" href="https://labs.vfholdings.org/">Explore Verde Field Labs</a>
                   <a href="https://vfholdings.org"
                     >Visit Verde Field
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
@@ -600,7 +678,31 @@
 
       <section class="sec" id="writing">
         <div class="wrap">
-          <h2>Writing</h2>
+          <div class="toyline">
+            <h2>Writing</h2>
+            <button
+              id="plane"
+              class="toy"
+              aria-label="Pick a surprise article"
+              title="Pick a surprise article"
+              aria-haspopup="dialog"
+              hidden
+            >
+              <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true" stroke="none">
+                <defs>
+                  <linearGradient id="planeG" x2=".55" y2="1">
+                    <stop stop-color="#fffaff" />
+                    <stop offset=".54" stop-color="#c7b4ff" />
+                    <stop offset="1" stop-color="#7751e4" />
+                  </linearGradient>
+                </defs>
+                <path d="M2 21 61 5 37 58 24 37 13 42l3-12Z" fill="url(#planeG)" />
+                <path fill="#6844d0" d="M16 30 61 5 23 35 13 42Z" />
+                <path fill="#a081fc" d="M23 35 61 5 37 58Z" />
+                <path stroke="#ede7ff" stroke-width="1.5" d="M37 58 61 5 2 21M61 5 23 35 37 58" />
+              </svg>
+            </button>
+          </div>
           <ul class="posts">
             <li>
               <a
@@ -773,7 +875,34 @@
 
       <section class="sec" id="stack" aria-labelledby="stackh">
         <div class="wrap">
-          <h2 id="stackh">Skills</h2>
+          <div class="toyline">
+            <h2 id="stackh">Skills</h2>
+            <button
+              id="shell"
+              class="toy"
+              aria-label="Open Peterson’s terminal"
+              title="Open Peterson’s terminal"
+              aria-haspopup="dialog"
+              hidden
+            >
+              <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true" stroke="none">
+                <defs>
+                  <linearGradient id="shellG" x2=".55" y2="1">
+                    <stop stop-color="#fffaff" />
+                    <stop offset=".54" stop-color="#c7b4ff" />
+                    <stop offset="1" stop-color="#7751e4" />
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-12 32 32)">
+                  <rect x="7" y="13" width="54" height="43" rx="8" fill="#6240ac" />
+                  <rect x="3" y="8" width="54" height="44" rx="8" fill="url(#shellG)" />
+                  <rect x="7" y="19" width="46" height="29" rx="5" fill="#221a40" />
+                  <path stroke="#97ffce" stroke-width="3" d="m15 28 6 6-6 6m12 0h10" />
+                  <path stroke="#6444ae" stroke-width="4" d="M12 14h.1m6 0h.1m6 0h.1" />
+                </g>
+              </svg>
+            </button>
+          </div>
 
           <div class="stack">
             <div>
@@ -841,6 +970,39 @@
                 Geography taught me to read place and scale. Cloud work taught me to build systems that stay
                 up. Verde Field is where the two meet.
               </p>
+              <button
+                id="sun"
+                class="toy"
+                aria-label="Explore solar battery runtime"
+                title="Explore solar battery runtime"
+                aria-haspopup="dialog"
+                hidden
+              >
+                <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true" stroke="none">
+                  <defs>
+                    <linearGradient id="sunG" x2=".55" y2="1">
+                      <stop stop-color="#fffaff" />
+                      <stop offset=".54" stop-color="#c7b4ff" />
+                      <stop offset="1" stop-color="#7751e4" />
+                    </linearGradient>
+                  </defs>
+                  <g stroke="#ffbd53" stroke-width="4">
+                    <path transform="rotate(0 32 32)" d="M32 3v5" />
+                    <path transform="rotate(36 32 32)" d="M32 3v5" />
+                    <path transform="rotate(72 32 32)" d="M32 3v5" />
+                    <path transform="rotate(108 32 32)" d="M32 3v5" />
+                    <path transform="rotate(144 32 32)" d="M32 3v5" />
+                    <path transform="rotate(180 32 32)" d="M32 3v5" />
+                    <path transform="rotate(216 32 32)" d="M32 3v5" />
+                    <path transform="rotate(252 32 32)" d="M32 3v5" />
+                    <path transform="rotate(288 32 32)" d="M32 3v5" />
+                    <path transform="rotate(324 32 32)" d="M32 3v5" />
+                  </g>
+                  <circle cx="32" cy="32" r="18" fill="#f89b35" />
+                  <circle cx="30" cy="29" r="16" fill="#ffda60" />
+                  <path d="M19 27q2-7 10-9" stroke="#fff8c8" stroke-width="4" />
+                </svg>
+              </button>
               <p>Away from the keyboard I follow renewable energy, mostly solar, inverters and batteries.</p>
             </div>
             <div>
@@ -935,9 +1097,66 @@
         Upgrade all three servers to v2. Two must serve traffic at all times. Drain a server before upgrading
         it, then bring it back online.
       </p>
+      <img
+        class="diagram"
+        src="assets/pipeline.svg"
+        width="560"
+        height="290"
+        alt="Load balancer routing requests to three servers"
+      />
       <div id="servers"></div>
       <output></output>
       <button id="reset">Start over</button>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="viewer-title">Project preview</h2>
+      <img alt="" />
+    </dialog>
+    <dialog id="reading" aria-labelledby="reading-title">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="reading-title">A surprise read</h2>
+      <p aria-live="polite"><a id="pick"></a></p>
+      <button id="again" class="btn">Pick another</button>
+    </dialog>
+    <dialog id="savings" aria-labelledby="savings-title">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="savings-title">What could I save?</h2>
+      <p>Pick a monthly contribution. This assumes no interest or fees.</p>
+      <label
+        >Monthly savings <b id="amount"></b
+        ><input type="range" min="5000" max="250000" step="5000" value="25000"
+      /></label>
+      <label>Months <b id="months"></b><input type="range" min="1" max="60" value="12" /></label
+      ><output></output>
+    </dialog>
+    <dialog id="solar" aria-labelledby="solar-title">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="solar-title">How long till lights out?</h2>
+      <p>
+        Try a backup battery at 90% inverter efficiency. The estimate assumes a steady load and no solar
+        input.
+      </p>
+      <label>Usable battery <b id="capacity"></b><input type="range" min="1" max="20" value="5" /></label>
+      <label>Load <b id="watts"></b><input type="range" min="100" max="3000" step="100" value="500" /></label
+      ><output></output>
+    </dialog>
+    <dialog id="console" aria-labelledby="console-title">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="console-title">Peterson’s terminal</h2>
+      <p>Try <code>whoami</code>, <code>stack</code>, <code>date</code> or <code>help</code>.</p>
+      <form id="command">
+        <label
+          >1AMTEDDY ~ $
+          <input
+            aria-label="Command"
+            autocapitalize="off"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="50" /></label
+        ><button>Run</button>
+      </form>
+      <output></output>
     </dialog>
     <script src="play.js" defer></script>
   </body>
