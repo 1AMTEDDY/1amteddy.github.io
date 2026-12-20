@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://peterson.pacefolio.org/sitemap.xml
+Sitemap: https://petersonwoko.com/sitemap.xml
