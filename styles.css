@@ -1496,7 +1496,7 @@ dialog output {
   padding: 4px;
   isolation: isolate;
   background: var(--accent);
-  border-radius: 50%;
+  border-radius: 4px;
   box-shadow: 3px 4px 0 var(--trim);
   margin: 0;
 }
@@ -1504,7 +1504,7 @@ dialog output {
   display: none;
 }
 .hero .photo {
-  border-radius: 50%;
+  border-radius: 2px;
   background: #c8d3fc;
   outline: 0;
 }
@@ -1512,8 +1512,8 @@ dialog output {
   display: block;
   width: 100%;
   height: auto;
-  filter: none;
-  mix-blend-mode: normal;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
 }
 .hero #compass {
   right: -7px;
@@ -1534,52 +1534,18 @@ dialog output {
     padding-block: 35px 34px;
   }
   .hero-heading {
-    gap: clamp(10px, 4vw, 24px);
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
   }
   .hero h1 {
-    font-size: clamp(2.8rem, 12.5vw, 5.8rem);
+    font-size: clamp(2.8rem, 13vw, 5.8rem);
   }
   .hero .portrait {
-    width: clamp(68px, 21vw, 115px);
+    width: clamp(72px, 25vw, 115px);
+    margin-right: 7px;
     padding: 3px;
   }
-}
-.hero-paths {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  width: 100%;
-}
-.hero-paths a {
-  display: grid;
-  padding: 14px 16px;
-  min-height: 66px;
-  gap: 0;
-  background: linear-gradient(
-    150deg,
-    color-mix(in srgb, var(--surface) 88%, transparent),
-    color-mix(in srgb, var(--surface) 60%, transparent)
-  );
-  color: var(--ink);
-  border: 1px solid var(--edge);
-  border-radius: 10px;
-  box-shadow: inset 0 1px rgb(255 255 255 / 0.1);
-  backdrop-filter: blur(12px);
-}
-.hero-paths a:hover {
-  color: var(--link);
-  border-color: var(--link);
-  text-decoration: none;
-}
-.hero-paths span {
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-@media (max-width: 740px) {
-  .hero-paths { margin-top: 18px; gap: 6px; }
-  .hero-paths a { padding: 8px; min-height: 44px; align-content: center; }
-  .hero-paths span { display: none; }
 }
 #work {
   background: none;
